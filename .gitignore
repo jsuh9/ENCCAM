@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.json
+*.pkl
+*.npz
+*.pdf
+.DS_Store
+.vscode/
+*.code-workspace
+supplementary/
+
+# LaTeX build artifacts (manuscript/)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.bbl
+*.blg
+*.toc

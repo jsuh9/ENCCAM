@@ -8,14 +8,22 @@ Manuscript: `manuscript/main.tex`.
 
 ## Environments
 
-Two conda environments are used, since OpenFHE and the astrodynamics stack are
-installed separately.
+Two conda environments are used. Everything except the encrypted solve runs in
+`acc2027`; `cam_ckks.py` runs in `cdc26`, which needs OpenFHE.
 
-    conda create -n acc2027 python=3.10
+    conda create -n acc2027 python=3.11
     pip install -r requirements.txt          # numpy, scipy, astropy, matplotlib
 
-    conda create -n cdc26 python=3.10
-    pip install openfhe                      # used only by cam_ckks.py
+    conda create -n cdc26 python=3.12
+
+OpenFHE is not installable from PyPI. Build the C++ library and then the Python
+bindings from source against the `cdc26` interpreter:
+
+    https://github.com/openfheorg/openfhe-development   # C++ core (v1.5.0 here)
+    https://github.com/openfheorg/openfhe-python        # Python bindings
+
+The bindings land as `openfhe.<abi>.so` in the environment's site-packages.
+Check with `python -c "import openfhe"`.
 
 Figures are written with a non-interactive backend; set `MPLBACKEND=Agg` when
 running without a display.

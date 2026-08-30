@@ -3,3 +3,6 @@ numpy
 scipy
 astropy
 matplotlib
+
+# cam_ckks.py additionally requires OpenFHE (C++ core plus Python
+# bindings, built from source). See README.md.

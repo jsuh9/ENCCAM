@@ -1,8 +1,9 @@
-# Python >= 3.10
-numpy
-scipy
-astropy
-matplotlib
+# Python 3.11 (see README.md). Versions pinned to those used for the
+# results in manuscript/main.tex.
+numpy==2.4.4
+scipy==1.17.1
+astropy==7.2.0
+matplotlib==3.10.9
 
-# cam_ckks.py additionally requires OpenFHE (C++ core plus Python
-# bindings, built from source). See README.md.
+# cam_ckks.py additionally requires OpenFHE (C++ core v1.5.0 plus the Python
+# bindings, built from source) in a separate environment. See README.md.

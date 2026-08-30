@@ -35,6 +35,11 @@ running without a display.
     cam_core.py     Mahalanobis / variational toolkit (estimate_var_mahal)
     cdm/            six conjunction data messages, TCA 2026-05-14
 
+`cam_private_cov_validation.py` is both a driver and a module: it defines
+`make_private_cov` together with `COV_SCALE` and `COV_THETA`, which
+`cam_encrypted.py` imports. Changing those parameters changes the encrypted
+experiment, not just the comparison run.
+
 ## Pipeline
 
 The encrypted experiment runs in three steps, alternating environments:

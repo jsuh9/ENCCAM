@@ -1,0 +1,84 @@
+% Manuscript insert for Figure 3. Load preamble.tex in the manuscript preamble.
+% In a two-column manuscript, keep figure*; change to figure for one column.
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[camaxis,group style={group name=ablation,group size=3 by 2,horizontal sep=1.2cm,vertical sep=0.65cm},
+width=7.1cm,height=4.8cm,
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3}]
+\nextgroupplot[xmin=-0.45,xmax=5.45,ymin=14.1071979825944,ymax=24.274733966279726,xtick={0,1,2,3,4,5},xticklabels={3,15,31,63,127,255},title={Weight-polynomial degree},xticklabels=\empty,ylabel={Total $\Delta v$ (mm/s)}]
+\addplot[camblue,thick,mark=*,mark size=1.8pt] coordinates {(0,15.559703123120874) (1,18.278825531766309) (2,22.82222882575325) (3,22.089306256045191) (4,21.876673556537828) (5,21.878396194773661)};
+\addplot[only marks,mark=diamond*,mark options={fill=white,draw=camblue,line width=1pt},mark size=3.5pt] coordinates {(3,22.089306256045191)};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:0,15.559703123120874) {15.6};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:3,22.089306256045191) {22.1};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:5,21.878396194773661) {21.9};
+\nextgroupplot[xmin=-0.45,xmax=12.45,ymin=20.250296885727785,ymax=23.920358772532108,xtick={0,1,2,3,4,5,6,7,8,9,10,11,12},xticklabels={25,50,75,100,200,300,400,500,600,700,800,900,1000},title={Number of samples},xticklabels=\empty]
+\addplot[camblue,thick,mark=*,mark size=1.8pt] coordinates {(0,20.774591440985546) (1,21.076562365572482) (2,23.396064217274347) (3,22.695682812008059) (4,21.792521645790817) (5,21.931713955662612) (6,21.949614003314881) (7,21.794825871362395) (8,21.627113379718619) (9,21.785582055282696) (10,21.772541667621578) (11,22.110668718664765) (12,22.089306256045191)};
+\addplot[only marks,mark=diamond*,mark options={fill=white,draw=camblue,line width=1pt},mark size=3.5pt] coordinates {(12,22.089306256045191)};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:0,20.774591440985546) {20.8};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:12,22.089306256045191) {22.1};
+\nextgroupplot[xmin=-0.45,xmax=9.45,ymin=16.150090789008164,ymax=23.684717114573502,xtick={0,1,2,3,4,5,6,7,8,9},xticklabels={1,2,3,4,5,6,7,8,9,10},title={Penalty $\eta$},xticklabels=\empty]
+\addplot[camblue,thick,mark=*,mark size=1.8pt] coordinates {(0,17.226465978374641) (1,19.920498477652117) (2,21.010587040639997) (3,21.540996228188668) (4,21.862543691890551) (5,22.089306256045191) (6,22.263404035308689) (7,22.402641279811327) (8,22.515874041143096) (9,22.608341925207025)};
+\addplot[only marks,mark=diamond*,mark options={fill=white,draw=camblue,line width=1pt},mark size=3.5pt] coordinates {(5,22.089306256045191)};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:0,17.226465978374641) {17.2};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:5,22.089306256045191) {22.1};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:9,22.608341925207025) {22.6};
+\nextgroupplot[xmin=-0.45,xmax=5.45,ymin=0.14216821722806094,ymax=2.6381900791044006,xtick={0,1,2,3,4,5},xticklabels={3,15,31,63,127,255},xlabel={Degree},ylabel={Collision risk, $P_c/P_{c,\max}$}]
+\path[fill=riskpink] (axis cs:-0.45,1) rectangle (axis cs:5.45,2.6381900791044006);
+\addplot[riskred,dashed,thick,forget plot] coordinates {(-0.45,1) (5.45,1)};
+\addplot[camblue,thick,mark=*,mark size=1.8pt] coordinates {(0,2.307834244444297) (1,1.319934527807135) (2,0.47252405188816471) (3,0.56346434413387469) (4,0.59408584760790839) (5,0.59365792267452555)};
+\addplot[only marks,mark=diamond*,mark options={fill=white,draw=camblue,line width=1pt},mark size=3.5pt] coordinates {(3,0.56346434413387469)};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:0,2.307834244444297) {Fail};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:1,1.319934527807135) {Fail};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:2,0.47252405188816471) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:3,0.56346434413387469) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:4,0.59408584760790839) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:5,0.59365792267452555) {Pass};
+\nextgroupplot[xmin=-0.45,xmax=12.45,ymin=0.3296178408156557,ymax=1.1022616852993068,xtick={0,1,2,3,4,5,6,7,8,9,10,11,12},xticklabels={25,50,75,100,200,300,400,500,600,700,800,900,1000},xlabel={Samples, $K$},x tick label style={rotate=45,anchor=north east,font=\scriptsize}]
+\path[fill=riskpink] (axis cs:-0.45,1) rectangle (axis cs:12.45,1.1022616852993068);
+\addplot[riskred,dashed,thick,forget plot] coordinates {(-0.45,1) (12.45,1)};
+\addplot[camblue,thick,mark=*,mark size=1.8pt] coordinates {(0,0.73158373081585426) (1,0.78812357044916626) (2,0.43187952611496244) (3,0.50788628366532895) (4,0.62473880439267371) (5,0.6065530943052303) (6,0.59551460622827723) (7,0.61351395002764453) (8,0.62546658371451225) (9,0.60755447656271688) (10,0.6025400942282203) (11,0.55949702273526547) (12,0.56346434413387469)};
+\addplot[only marks,mark=diamond*,mark options={fill=white,draw=camblue,line width=1pt},mark size=3.5pt] coordinates {(12,0.56346434413387469)};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:0,0.73158373081585426) {Pass};
+\node[anchor=south,yshift=10pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:1,0.78812357044916626) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:2,0.43187952611496244) {Pass};
+\node[anchor=south,yshift=10pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:3,0.50788628366532895) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:4,0.62473880439267371) {Pass};
+\node[anchor=south,yshift=10pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:5,0.6065530943052303) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:6,0.59551460622827723) {Pass};
+\node[anchor=south,yshift=10pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:7,0.61351395002764453) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:8,0.62546658371451225) {Pass};
+\node[anchor=south,yshift=10pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:9,0.60755447656271688) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:10,0.6025400942282203) {Pass};
+\node[anchor=south,yshift=10pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:11,0.55949702273526547) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:12,0.56346434413387469) {Pass};
+\nextgroupplot[xmin=-0.45,xmax=9.45,ymin=0.28955539794465257,ymax=1.8584362877806284,xtick={0,1,2,3,4,5,6,7,8,9},xticklabels={1,2,3,4,5,6,7,8,9,10},xlabel={$\eta$}]
+\path[fill=riskpink] (axis cs:-0.45,1) rectangle (axis cs:9.45,1.8584362877806284);
+\addplot[riskred,dashed,thick,forget plot] coordinates {(-0.45,1) (9.45,1)};
+\addplot[camblue,thick,mark=*,mark size=1.8pt] coordinates {(0,1.6507902876552787) (1,0.92690916821510083) (2,0.72498512285875927) (3,0.6413412513780079) (4,0.59466997634609664) (5,0.56346434413387469) (6,0.54044129606112778) (7,0.52260787838732414) (8,0.50848516703866564) (9,0.4972013980700023)};
+\addplot[only marks,mark=diamond*,mark options={fill=white,draw=camblue,line width=1pt},mark size=3.5pt] coordinates {(5,0.56346434413387469)};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:0,1.6507902876552787) {Fail};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:1,0.92690916821510083) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:2,0.72498512285875927) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:3,0.6413412513780079) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:4,0.59466997634609664) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:5,0.56346434413387469) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:6,0.54044129606112778) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:7,0.52260787838732414) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:8,0.50848516703866564) {Pass};
+\node[anchor=south,yshift=4pt,font=\scriptsize,text=camblue,fill=white,inner sep=0.8pt] at (axis cs:9,0.4972013980700023) {Pass};
+\end{groupplot}
+\node[anchor=south,font=\large\bfseries] at ([yshift=1.35cm]ablation c2r1.north) {Encrypted CAM: fuel and collision-risk ablations};
+\node[anchor=south,font=\small] at ([yshift=0.85cm]ablation c2r1.north) {P1/CDM 04; one parameter varies; $\tau=10^{-4}\,(\mathrm{m/s})^2$};
+\node[anchor=north,font=\small,align=center] at ([yshift=-1.5cm]ablation c2r2.south) {
+\textcolor{camblue}{\rule[0.5ex]{1.4em}{0.8pt}\,$\bullet$}\; Encrypted CAM \qquad
+\textcolor{camblue}{$\diamond$}\; Shared baseline \qquad
+\textcolor{riskred}{- - -}\; Risk limit\\[5pt]
+\footnotesize Independent linear y-ranges; pink shading marks a risk violation. $\Delta v$ is a fuel proxy.};
+\end{tikzpicture}
+
+}
+\caption{Fuel-use proxy and collision-risk ablations for case P1/CDM 04.}
+\label{fig:ablations}
+\end{figure*}

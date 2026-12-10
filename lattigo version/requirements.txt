@@ -1,0 +1,8 @@
+# Runtime dependencies; tested direct versions are in requirements-lock.txt.
+numpy
+scipy
+matplotlib
+ipykernel
+ipython
+nbformat
+# Optional interactive notebook editor: jupyterlab

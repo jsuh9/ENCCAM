@@ -40,9 +40,18 @@ class ProtocolConfig:
     denominator_domain: tuple = (0.01, 1.25)
     denominator_degree: int = 127
     ckks_error_tolerance: float = 1e-8
-    scale_bits: int = 45
+    scale_bits: int = 50
+    ckks_profile: str = "128bit"
     proposal_mode: str = "full"
     normalize_public_cost: bool = False
+
+    def __post_init__(self):
+        if self.ckks_profile not in ("128bit", "verification"):
+            raise ValueError("ckks_profile must be '128bit' or 'verification'")
+
+    @property
+    def log_n(self):
+        return 16 if self.ckks_profile == "128bit" else 11
 
 
 @lru_cache(maxsize=64)
@@ -337,12 +346,16 @@ def run_encrypted(
     started = time.perf_counter()
     # This pipe is a LOCAL simulation boundary, not an untrusted-server API.
     # No plaintext private-input file is written to disk.
+    env = os.environ.copy()
+    # Bound the Go heap target for the larger ring; callers may override it.
+    env.setdefault("GOMEMLIMIT", "8GiB")
     completed = subprocess.run(
         [str(executable), "protocol"],
         input=json.dumps(
             {
                 "cases": local_cases,
                 "scale_bits": config.scale_bits,
+                "ckks_profile": config.ckks_profile,
                 "warmup": warmup,
                 "repetitions": repetitions,
             }
@@ -350,7 +363,8 @@ def run_encrypted(
         text=True,
         capture_output=True,
         cwd=folder,
-        timeout=3600,
+        timeout=21600,
+        env=env,
     )
     if completed.returncode:
         raise RuntimeError(f"CKKS protocol failed:\n{completed.stderr}")

@@ -95,7 +95,44 @@ decrypted. Private synthetic truth is used locally for diagnostics. Exact
 disk-integrated risk and the constant-density approximation are distinct.
 Total delta-v is a fuel proxy. Covariance and encounter plane remain fixed.
 
-The unchanged CKKS profile (N=2048, 1024 slots, scale 2^45,
-LogQ=[60]+[45]*30, LogP=[60,60,60]) is an insecure numerical demonstration,
-not a 128-bit security profile. CDM headers identify Privateer Space, but the
+Select one of the two `CKKS_PROFILE` lines in the first code cell of `main.ipynb`
+by commenting out the other, then rerun from that cell:
+
+```python
+# CKKS_PROFILE = "128bit"       # 128-bit classical-security target
+CKKS_PROFILE = "verification"   # Low security; numerical verification only
+```
+
+The selection applies to both design and timing runs. The verification profile
+uses N=2048 and 1024 slots, with no claimed security level. Both profiles keep
+the same estimator, scale and modulus chain. Design checkpoints are retained
+separately in `results/profiles/<profile>/study.json`; source/settings fingerprints
+isolate timing checkpoints. The usual `results/study.json`, timing table and
+figures show the most recently executed profile.
+
+The `128bit` CKKS profile targets 128-bit classical lattice security: N=65536,
+32768 slots, scale 2^50, LogQ=[60]+[50]*30, LogP=[60,60,60].
+Its approximately 1740-bit total modulus is below the 1761-bit budget in
+[Lattigo v6.2.0's 128-bit examples](https://pkg.go.dev/github.com/tuneinsight/lattigo/v6@v6.2.0/examples)
+for this ring dimension, uniform ternary secrets and error sigma=3.2.
+This does not constitute a security audit of the complete application.
+One evaluation worker and an 8 GiB Go soft memory target limit memory use
+(the GOMEMLIMIT environment variable can override the target). Scientific settings are unchanged;
+old demonstration measurements are not reused for this profile.
+CDM headers identify Privateer Space, but the
 original download/retrieval provenance has not been documented.
+
+The earlier 128-bit-target rerun executed all six notebook code cells, 51 encrypted
+design evaluations, and 270 timing repetitions. All encrypted outputs met the
+unchanged 1e-8 m/s precision tolerance (maximum error: 1.05e-9 m/s).
+All 24 comparison cases remained below the nonlinear disk-risk threshold;
+the ablation pass/fail classifications were unchanged. Relative to the former
+demonstration run, maximum changes were 2.82e-5 mm/s in total delta-v and
+4.21e-10 in collision probability. The ablation baseline online time was
+41.18 +/- 11.48 s (mean +/- sample SD, ten repetitions), versus the historical
+0.964 +/- 0.230 s; machine load differs between runs. Total backend process
+time including setup and discarded warmups was approximately 4.79 hours.
+The original run and the comparison report are local backups under
+.cache/before_128_secure and .cache/secure_validation.json. The notebook and
+result artifacts immediately before adding profile selection are preserved
+under .cache/before_profile_switch; results/ contains the latest selected run.

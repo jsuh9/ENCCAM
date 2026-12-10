@@ -52,17 +52,19 @@ def _row(c, setting, method, dv, seconds, config, **extra):
     )
 
 
-def run_experiment(cases, baselines, folder):
+def run_experiment(cases, baselines, folder, *, ckks_profile=BASE.ckks_profile):
     """Checkpoint real encrypted outputs; restart only from a matching numerical source fingerprint."""
     folder = Path(folder)
     output = folder / "results"
     output.mkdir(exist_ok=True)
-    config = settings()
-    digest = source_fingerprint(folder)
-    path = output / "study.json"
+    config = settings(ckks_profile)
+    serialized_config = {k: asdict(v) for k, v in config.items()}
+    digest = source_fingerprint(folder, serialized_config)
+    path = output / "profiles" / ckks_profile / "study.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
     study = dict(
         source_sha256=digest,
-        settings={k: asdict(v) for k, v in config.items()},
+        settings=serialized_config,
         rows=[],
         runs={},
     )
@@ -92,7 +94,8 @@ def run_experiment(cases, baselines, folder):
         if name in study["runs"]:
             continue
         print(
-            f"{name}: {len(cases) if name == 'baseline' else 1} cases, N=2048, scale=2^{cfg.scale_bits}",
+            f"{name}: {len(cases) if name == 'baseline' else 1} cases, "
+            f"profile={cfg.ckks_profile}, N={1 << cfg.log_n}, scale=2^{cfg.scale_bits}",
             flush=True,
         )
         selected = (
@@ -142,4 +145,8 @@ def run_experiment(cases, baselines, folder):
             json.dumps(study, indent=2, default=_json_default), encoding="utf-8"
         )
         pending.replace(path)
+    # Keep the standard export entry point in sync with the selected profile.
+    pending = output / "study.tmp"
+    pending.write_text(json.dumps(study, indent=2, default=_json_default), encoding="utf-8")
+    pending.replace(output / "study.json")
     return study

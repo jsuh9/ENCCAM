@@ -33,20 +33,24 @@ ABLATION_CASE = "P1/04"
 ABLATION_BASE = replace(BASE, temperature=1e-4)
 
 
-def ablation_settings():
+def ablation_settings(ckks_profile=BASE.ckks_profile):
     """One fixed encounter and baseline; vary exactly one field per sweep point."""
-    result = {"ablation_baseline": ABLATION_BASE}
+    baseline = replace(ABLATION_BASE, ckks_profile=ckks_profile)
+    result = {"ablation_baseline": baseline}
     for name, values in SWEEPS.items():
         field = "weight_degree" if name == "degree" else name
         for value in values:
-            if value != getattr(ABLATION_BASE, field):
-                result[f"{name}={value}"] = replace(ABLATION_BASE, **{field: value})
+            if value != getattr(baseline, field):
+                result[f"{name}={value}"] = replace(baseline, **{field: value})
     return result
 
 
-def settings():
+def settings(ckks_profile=BASE.ckks_profile):
     """Keep the 24-case comparison separate from the single-case ablation."""
-    return {"baseline": BASE, **ablation_settings()}
+    return {
+        "baseline": replace(BASE, ckks_profile=ckks_profile),
+        **ablation_settings(ckks_profile),
+    }
 
 
 PUBLIC_SCENARIOS = {

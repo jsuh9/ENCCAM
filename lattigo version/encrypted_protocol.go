@@ -44,6 +44,7 @@ type ProtocolRequest struct {
 	Warmup      bool        `json:"warmup,omitempty"`
 	Cases       []LocalCase `json:"cases"`
 	ScaleBits   int         `json:"scale_bits"`
+	CKKSProfile string      `json:"ckks_profile,omitempty"`
 }
 type ProtocolResult struct {
 	Repeat          int       `json:"repeat"`
@@ -210,7 +211,7 @@ func (s *Server) Evaluate(p PublicProblem, parts [2][4]*rlwe.Ciphertext) [2]*rlw
 			terms := make([]*rlwe.Ciphertext, dim)
 			jobs := make(chan int, dim)
 			var workers sync.WaitGroup
-			for worker := 0; worker < min(4, runtime.GOMAXPROCS(0)); worker++ {
+			for worker := 0; worker < min(1, runtime.GOMAXPROCS(0)); worker++ {
 				workers.Add(1)
 				go func() {
 					defer workers.Done()
@@ -353,9 +354,16 @@ func runLocalProtocol(request ProtocolRequest) ProtocolResponse {
 		panic("invalid repetition count")
 	}
 	if request.ScaleBits == 0 {
-		request.ScaleBits = 45
+		request.ScaleBits = 50
 	}
-	params := camDemoParameters(request.ScaleBits)
+	if request.CKKSProfile == "" {
+		request.CKKSProfile = "128bit"
+	}
+	params := camParameters(request.ScaleBits, request.CKKSProfile)
+	profile, securityBits := "128-bit classical-security target", 128
+	if request.CKKSProfile == "verification" {
+		profile, securityBits = "low-security numerical verification only", 0
+	}
 	for _, c := range request.Cases {
 		must(validateProblem(c.Public, params.MaxSlots()))
 	}
@@ -372,11 +380,11 @@ func runLocalProtocol(request ProtocolRequest) ProtocolResponse {
 	response := ProtocolResponse{
 		SetupSeconds: time.Since(started).Seconds(),
 		Parameters: map[string]interface{}{
-			"profile": "insecure numerical demonstration", "lattigo": "v6.2.0",
+			"profile": profile, "ckks_profile": request.CKKSProfile, "lattigo": "v6.2.0",
 			"log_n": params.LogN(), "slots": params.MaxSlots(), "log_qp": params.LogQP(),
 			"log_scale": params.LogDefaultScale(), "max_level": params.MaxLevel(),
 			"log_q": append([]int{60}, repeatInt(request.ScaleBits, 30)...), "log_p": []int{60, 60, 60},
-			"workers": min(4, runtime.GOMAXPROCS(0)), "security_bits": 0, "secret": "uniform ternary", "error_sigma": 3.2, "rotation_key_level": rotationLevel, "bootstrapping": false, "parties": 2, "key_switch_sigma": 1 << 20,
+			"workers": min(1, runtime.GOMAXPROCS(0)), "security_bits": securityBits, "secret": "uniform ternary", "error_sigma": 3.2, "rotation_key_level": rotationLevel, "bootstrapping": false, "parties": 2, "key_switch_sigma": 1 << 20,
 		},
 	}
 	evaluationCases := make([]LocalCase, 0, request.Repetitions*len(request.Cases)+1)
@@ -433,15 +441,30 @@ func repeatInt(value, n int) []int {
 	return v
 }
 
-// camDemoParameters restores the user's fast numerical profile; it is NOT 128-bit secure.
-func camDemoParameters(scaleBits int) ckks.Parameters {
-	if scaleBits != 35 && scaleBits != 40 && scaleBits != 45 {
-		panic("supported CKKS scales: 35, 40, 45 bits")
+// camParameters selects the 128-bit target or the low-security verification ring.
+// The 128bit profile targets classical lattice security with uniform ternary secrets.
+// Lattigo v6.2.0 examples allow logQP=1761 at logN=16; this chain uses at most 1740.
+// https://pkg.go.dev/github.com/tuneinsight/lattigo/v6@v6.2.0/examples
+// This parameter target is not a security audit of the full application.
+func camParameters(scaleBits int, profile string) ckks.Parameters {
+	if scaleBits != 35 && scaleBits != 40 && scaleBits != 45 && scaleBits != 50 {
+		panic("supported CKKS scales: 35, 40, 45, 50 bits")
+	}
+	logN := 16
+	switch profile {
+	case "128bit":
+	case "verification":
+		logN = 11 // Numerical verification only; this modulus is not secure at N=2048.
+	default:
+		panic("supported CKKS profiles: 128bit, verification")
 	}
 	p, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{
-		LogN: 11, LogQ: append([]int{60}, repeatInt(scaleBits, 30)...),
+		LogN: logN, LogQ: append([]int{60}, repeatInt(scaleBits, 30)...),
 		LogP: []int{60, 60, 60}, LogDefaultScale: scaleBits,
 	})
 	must(err)
+	if profile == "128bit" && p.LogQP() > 1761 {
+		panic("CKKS modulus exceeds the published 128-bit parameter budget")
+	}
 	return p
 }

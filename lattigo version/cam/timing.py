@@ -92,7 +92,7 @@ def run_timing_study(cases, study, folder):
     from cam.config import ABLATION_CASE, ablation_settings
 
     folder = Path(folder)
-    configs = ablation_settings()
+    configs = ablation_settings(study["settings"]["baseline"]["ckks_profile"])
     names = list(configs)
     case = next(c for c in cases if c["id"] == ABLATION_CASE)
     case_ids = [case["id"]]

@@ -1,0 +1,13 @@
+.cache/
+__pycache__/
+.ipynb_checkpoints/
+
+# Disposable local tooling and LaTeX build products (keep .tex/.tikz/.pdf/.png).
+*.py[cod]
+results/tikz/*.aux
+results/tikz/*.log
+results/tikz/*.out
+results/tikz/*.synctex.gz
+results/tikz/*.fls
+results/tikz/*.fdb_latexmk
+# Scientific JSON/CSV data and timing checkpoints intentionally remain visible.
